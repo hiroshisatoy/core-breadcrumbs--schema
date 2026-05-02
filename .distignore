@@ -1,0 +1,16 @@
+.DS_Store
+.git
+.gitignore
+.github
+.wordpress-org
+node_modules
+vendor
+tests
+phpunit.xml
+phpcs.xml
+composer.json
+composer.lock
+package.json
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
