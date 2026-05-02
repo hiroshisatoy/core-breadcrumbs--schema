@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<ruleset name="Core Breadcrumbs JSON-LD">
+	<description>WordPress Coding Standards rules for Core Breadcrumbs JSON-LD.</description>
+
+	<file>core-breadcrumbs-jsonld.php</file>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="p"/>
+
+	<config name="minimum_supported_wp_version" value="7.0"/>
+
+	<rule ref="WordPress"/>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="core-breadcrumbs-jsonld"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>core-breadcrumbs-jsonld.php</exclude-pattern>
+	</rule>
+</ruleset>

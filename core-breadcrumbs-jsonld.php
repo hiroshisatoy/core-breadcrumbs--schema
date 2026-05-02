@@ -79,7 +79,7 @@ function print_jsonld(): void {
  * - url        string|unset パンくずの URL。
  * - allow_html bool|unset   ブロック側でラベル HTML が許可されているか。
  *
- * @param array $items block_core_breadcrumbs_items から渡されるパンくずアイテム。
+ * @param array $items block_core_breadcrumbs_items から渡されるパンくずアイテム.
  * @return array 変更していないパンくずアイテム。
  */
 function capture_items( array $items ): array {
@@ -93,9 +93,9 @@ function capture_items( array $items ): array {
 }
 
 /**
- * wp_head 内のプレースホルダーを JSON-LD script に差し替える。
+ * WP head 内のプレースホルダーを JSON-LD script に差し替える。
  *
- * @param string $html バッファリングされたページ全体の HTML。
+ * @param string $html バッファリングされたページ全体の HTML.
  * @return string 更新後のページ HTML。
  */
 function inject_jsonld_into_head( string $html ): string {
@@ -152,7 +152,7 @@ function build_jsonld_payload(): array {
 	$schemas = unique_schemas( collected_schemas() );
 
 	if ( empty( $schemas ) ) {
-		return [];
+		return array();
 	}
 
 	if ( 1 === count( $schemas ) ) {
@@ -167,20 +167,20 @@ function build_jsonld_payload(): array {
 		$schemas
 	);
 
-	return [
+	return array(
 		'@context' => 'https://schema.org',
 		'@graph'   => $graph,
-	];
+	);
 }
 
 /**
  * 重複した BreadcrumbList スキーマを除去する。
  *
- * @param array $schemas 収集済みスキーマ。
+ * @param array $schemas 収集済みスキーマ.
  * @return array 重複除去後のスキーマ。
  */
 function unique_schemas( array $schemas ): array {
-	$unique = [];
+	$unique = array();
 
 	foreach ( $schemas as $schema ) {
 		if ( empty( $schema['itemListElement'] ) || ! is_array( $schema['itemListElement'] ) ) {
@@ -205,11 +205,11 @@ function unique_schemas( array $schemas ): array {
 /**
  * ブロックアイテムから BreadcrumbList スキーマを生成する。
  *
- * @param array $items block_core_breadcrumbs_items から渡されるパンくずアイテム。
+ * @param array $items block_core_breadcrumbs_items から渡されるパンくずアイテム.
  * @return array BreadcrumbList スキーマ。有効なアイテムがない場合は空配列。
  */
 function build_schema( array $items ): array {
-	$valid_items = [];
+	$valid_items = array();
 
 	foreach ( $items as $item ) {
 		if ( ! is_array( $item ) ) {
@@ -222,48 +222,48 @@ function build_schema( array $items ): array {
 			continue;
 		}
 
-		$valid_items[] = [
+		$valid_items[] = array(
 			'name' => $name,
 			'url'  => normalize_url( $item['url'] ?? '' ),
-		];
+		);
 	}
 
 	if ( empty( $valid_items ) ) {
-		return [];
+		return array();
 	}
 
-	$list_elements = [];
-	$last_index     = count( $valid_items ) - 1;
+	$list_elements = array();
+	$last_index    = count( $valid_items ) - 1;
 
 	foreach ( $valid_items as $index => $item ) {
-		$element = [
+		$element = array(
 			'@type'    => 'ListItem',
 			'position' => $index + 1,
 			'name'     => $item['name'],
-		];
+		);
 
 		if ( null !== $item['url'] ) {
 			$element['item'] = $item['url'];
 		} elseif ( $index === $last_index ) {
-			// 末端アイテムだけ、構造化データを安定させるため現在ページ URL で補完する。
+			// 末端アイテムだけ、構造化データを安定させるため現在ページ URL で補完する.
 			$element['item'] = current_page_url();
 		}
 
 		$list_elements[] = $element;
 	}
 
-	return [
+	return array(
 		'@context'        => 'https://schema.org',
 		'@type'           => 'BreadcrumbList',
 		'itemListElement' => $list_elements,
-	];
+	);
 }
 
 /**
  * JSON-LD 出力用にパンくずラベルを正規化する。
  *
- * @param mixed $label      元のラベル。
- * @param bool  $allow_html ブロック側で HTML が許可されているか。
+ * @param mixed $label      元のラベル.
+ * @param bool  $allow_html ブロック側で HTML が許可されているか.
  * @return string プレーンテキスト化したラベル。
  */
 function normalize_label( mixed $label, bool $allow_html ): string {
@@ -287,7 +287,7 @@ function normalize_label( mixed $label, bool $allow_html ): string {
 /**
  * パンくず URL を正規化する。
  *
- * @param mixed $url 元のアイテム URL。
+ * @param mixed $url 元のアイテム URL.
  * @return string|null 安全な URL。空または不正な場合は null。
  */
 function normalize_url( mixed $url ): ?string {
@@ -324,11 +324,11 @@ function current_page_url(): string {
 /**
  * 現在のリクエスト内で収集したスキーマを保持する。
  *
- * @param array|null $add 追加するスキーマ。null の場合は既存スキーマを返す。
+ * @param array|null $add 追加するスキーマ。null の場合は既存スキーマを返す.
  * @return array 収集済みスキーマ。
  */
 function collected_schemas( ?array $add = null ): array {
-	static $schemas = [];
+	static $schemas = array();
 
 	if ( null !== $add ) {
 		$schemas[] = $add;
